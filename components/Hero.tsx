@@ -15,7 +15,7 @@ export default function Hero() {
     <section className="relative py-16 sm:py-24 lg:py-28 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-6 space-y-6">
             <motion.div
               initial={{ opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
@@ -110,30 +110,31 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.5, delay: 0.15, ease: EASE_OUT }}
-            className="lg:col-span-5"
+            className="lg:col-span-6 max-w-md mx-auto lg:max-w-none w-full"
           >
-            <div className="rounded-2xl border border-border bg-card p-5 sm:p-6 shadow-sm space-y-5 transition-shadow duration-300 hover:shadow-md">
-              <div className="relative aspect-[4/4] w-full overflow-hidden rounded-xl bg-muted border border-border">
+            <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-md transition-shadow duration-300 hover:shadow-lg">
+              <div className="relative aspect-[4/5] w-full overflow-hidden bg-muted">
                 <Image
                   src="/images/profile.jpeg"
                   alt={personalData.about.name}
                   fill
-                  className="object-cover object-top"
+                  sizes="(max-width: 1024px) 100vw, 45vw"
+                  className="object-cover object-top brightness-[1.03] contrast-[1.03]"
                   priority
                 />
               </div>
 
-              <div className="grid grid-cols-3 gap-3 pt-1 text-center">
-                <div className="rounded-lg bg-muted/60 p-3 border border-border/60">
-                  <div className="text-xl font-bold text-foreground">6</div>
+              <div className="grid grid-cols-3 gap-3 p-4 sm:p-5 text-center border-t border-border">
+                <div className="rounded-lg bg-muted/60 p-2.5 border border-border/60">
+                  <div className="text-lg sm:text-xl font-bold text-foreground">6</div>
                   <div className="text-xs text-muted-foreground mt-0.5">Projets</div>
                 </div>
-                <div className="rounded-lg bg-muted/60 p-3 border border-border/60">
-                  <div className="text-xl font-bold text-foreground">9</div>
+                <div className="rounded-lg bg-muted/60 p-2.5 border border-border/60">
+                  <div className="text-lg sm:text-xl font-bold text-foreground">9</div>
                   <div className="text-xs text-muted-foreground mt-0.5">Certificats</div>
                 </div>
-                <div className="rounded-lg bg-muted/60 p-3 border border-border/60">
-                  <div className="text-xl font-bold text-foreground">EPF</div>
+                <div className="rounded-lg bg-muted/60 p-2.5 border border-border/60">
+                  <div className="text-lg sm:text-xl font-bold text-foreground">EPF</div>
                   <div className="text-xs text-muted-foreground mt-0.5">Africa · SI</div>
                 </div>
               </div>

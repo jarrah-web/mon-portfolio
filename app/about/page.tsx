@@ -10,13 +10,14 @@ export default function About() {
       {/* Bio Section */}
       <FadeIn>
         <section className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
-        <div className="md:col-span-4 space-y-4">
-          <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border bg-muted shadow-sm">
+        <div className="md:col-span-5 space-y-4">
+          <div className="relative aspect-[4/5] w-full overflow-hidden rounded-2xl border border-border bg-muted shadow-md">
             <Image
               src="/images/profile.jpeg"
               alt={personalData.about.name}
               fill
-              className="object-cover object-top"
+              sizes="(max-width: 768px) 100vw, 38vw"
+              className="object-cover object-top brightness-[1.03] contrast-[1.03]"
               priority
             />
           </div>
@@ -42,7 +43,7 @@ export default function About() {
           </div>
         </div>
 
-        <div className="md:col-span-8 space-y-6">
+        <div className="md:col-span-7 space-y-6">
           <div>
             <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-2">
               {personalData.about.title}
