@@ -14,7 +14,7 @@ export default function About() {
               src="/images/profile.jpeg"
               alt={personalData.about.name}
               fill
-              className="object-cover"
+              className="object-cover object-top"
               priority
             />
           </div>
