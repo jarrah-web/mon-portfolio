@@ -15,8 +15,8 @@ export async function POST(req: Request) {
             );
         }
 
-        const smtpUser = process.env.SMTP_USER;
-        const smtpPass = process.env.SMTP_PASSWORD;
+        const smtpUser = process.env.SMTP_USER?.trim();
+        const smtpPass = process.env.SMTP_PASSWORD?.replace(/\s+/g, '');
 
         if (!smtpUser || !smtpPass) {
             console.error('Variables SMTP_USER ou SMTP_PASSWORD manquantes.');
@@ -32,7 +32,7 @@ export async function POST(req: Request) {
             secure: true,
             auth: {
                 user: smtpUser,
-                pass: smtpPass.replace(/\s+/g, ''),
+                pass: smtpPass,
             },
         });
 
@@ -49,9 +49,11 @@ export async function POST(req: Request) {
             { status: 200 }
         );
     } catch (error) {
-        console.error("Erreur lors de l'envoi de l'email:", error);
+        const err = error as { code?: string; responseCode?: number; message?: string };
+        console.error("Erreur lors de l'envoi de l'email:", err);
+        const detail = err?.code || err?.responseCode ? ` (${err.code ?? ''} ${err.responseCode ?? ''})`.trim() : '';
         return NextResponse.json(
-            { error: "Impossible d'envoyer le message pour le moment. Vérifiez la configuration SMTP Gmail." },
+            { error: `Impossible d'envoyer le message pour le moment. Vérifiez la configuration SMTP Gmail.${detail ? ` [${detail}]` : ''}` },
             { status: 500 }
         );
     }
