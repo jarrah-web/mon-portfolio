@@ -2,12 +2,14 @@ import Image from "next/image";
 import Link from "next/link";
 import { personalData } from "@/data/personal";
 import { Award, Briefcase, CheckCircle2, Code2, Download, ExternalLink, GraduationCap, MapPin } from "lucide-react";
+import { FadeIn, StaggerContainer, StaggerItem } from "@/components/MotionPrimitives";
 
 export default function About() {
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
       {/* Bio Section */}
-      <section className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+      <FadeIn>
+        <section className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
         <div className="md:col-span-4 space-y-4">
           <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border bg-muted shadow-sm">
             <Image
@@ -68,10 +70,12 @@ export default function About() {
             </ul>
           </div>
         </div>
-      </section>
+        </section>
+      </FadeIn>
 
       {/* Technical Stack */}
-      <section className="space-y-6">
+      <FadeIn>
+        <section className="space-y-6">
         <div className="flex items-center gap-2.5 border-b border-border pb-3">
           <Code2 className="h-6 w-6 text-primary" />
           <h2 className="text-2xl sm:text-3xl font-bold text-foreground">Compétences Techniques</h2>
@@ -94,10 +98,12 @@ export default function About() {
             </div>
           ))}
         </div>
-      </section>
+        </section>
+      </FadeIn>
 
       {/* Experience Section */}
-      <section className="space-y-6">
+      <FadeIn>
+        <section className="space-y-6">
         <div className="flex items-center gap-2.5 border-b border-border pb-3">
           <Briefcase className="h-6 w-6 text-primary" />
           <h2 className="text-2xl sm:text-3xl font-bold text-foreground">Expériences & Projets</h2>
@@ -140,10 +146,12 @@ export default function About() {
             </div>
           ))}
         </div>
-      </section>
+        </section>
+      </FadeIn>
 
       {/* Education Section */}
-      <section className="space-y-6">
+      <FadeIn>
+        <section className="space-y-6">
         <div className="flex items-center gap-2.5 border-b border-border pb-3">
           <GraduationCap className="h-6 w-6 text-primary" />
           <h2 className="text-2xl sm:text-3xl font-bold text-foreground">Formation</h2>
@@ -178,50 +186,52 @@ export default function About() {
             </div>
           ))}
         </div>
-      </section>
+        </section>
+      </FadeIn>
 
       {/* Certifications Section */}
       <section className="space-y-6">
-        <div className="flex items-center justify-between border-b border-border pb-3">
+        <FadeIn className="flex items-center justify-between border-b border-border pb-3">
           <div className="flex items-center gap-2.5">
             <Award className="h-6 w-6 text-primary" />
             <h2 className="text-2xl sm:text-3xl font-bold text-foreground">Certifications</h2>
           </div>
           <span className="text-xs sm:text-sm text-muted-foreground">
-            Institut des Algorithmes du Sénégal (IAS)
+            Institut des Algorithmes du Sénégal (IAS) & Orange Digital Center
           </span>
-        </div>
+        </FadeIn>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <StaggerContainer className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           {personalData.certifications.map((cert) => (
-            <div
-              key={cert.id}
-              className="rounded-xl border border-border bg-card p-4 sm:p-5 flex items-start justify-between gap-4"
-            >
-              <div className="space-y-1">
-                <h3 className="text-sm sm:text-base font-semibold text-foreground">{cert.title}</h3>
-                <p className="text-xs sm:text-sm text-muted-foreground">{cert.issuer}</p>
-                {cert.credentialId && (
-                  <p className="text-xs text-muted-foreground/80 font-mono">N° {cert.credentialId}</p>
-                )}
-                {cert.file && (
-                  <a
-                    href={cert.file}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline pt-1"
-                  >
-                    Voir l&apos;attestation (PDF)
-                    <ExternalLink className="h-3.5 w-3.5" />
-                  </a>
-                )}
+            <StaggerItem key={cert.id}>
+              <div
+                className="h-full rounded-xl border border-border bg-card p-4 sm:p-5 flex items-start justify-between gap-4 transition-colors hover:border-primary/40"
+              >
+                <div className="space-y-1">
+                  <h3 className="text-sm sm:text-base font-semibold text-foreground">{cert.title}</h3>
+                  <p className="text-xs sm:text-sm text-muted-foreground">{cert.issuer}</p>
+                  {cert.credentialId && (
+                    <p className="text-xs text-muted-foreground/80 font-mono">N° {cert.credentialId}</p>
+                  )}
+                  {cert.file && (
+                    <a
+                      href={cert.file}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline pt-1"
+                    >
+                      Voir l&apos;attestation (PDF)
+                      <ExternalLink className="h-3.5 w-3.5" />
+                    </a>
+                  )}
+                </div>
+                <span className="shrink-0 text-xs font-medium px-2.5 py-1 rounded-md bg-secondary text-secondary-foreground border border-border/60">
+                  {cert.date}
+                </span>
               </div>
-              <span className="shrink-0 text-xs font-medium px-2.5 py-1 rounded-md bg-secondary text-secondary-foreground border border-border/60">
-                {cert.date}
-              </span>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerContainer>
       </section>
 
       {/* CTA Footer */}

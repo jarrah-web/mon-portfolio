@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, Github, Globe, CheckCircle2 } from "lucide-react";
 import { notFound } from "next/navigation";
+import { FadeIn } from "@/components/MotionPrimitives";
 
 export default async function ProjectDetailPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
@@ -22,7 +23,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
         Retour aux projets
       </Link>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-12 items-center">
+      <FadeIn className="grid grid-cols-1 lg:grid-cols-2 gap-10 mb-12 items-center">
         <div className="relative aspect-video rounded-xl overflow-hidden border border-border bg-muted shadow-sm">
           <Image
             src={project.image}
@@ -83,21 +84,23 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             )}
           </div>
         </div>
-      </div>
+      </FadeIn>
 
-      <section className="rounded-xl border border-border bg-card p-6 sm:p-8 space-y-5">
-        <h2 className="text-xl sm:text-2xl font-semibold text-foreground border-b border-border pb-3">
-          Fonctionnalités clés
-        </h2>
-        <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-          {project.features.map((feature, index) => (
-            <li key={index} className="flex items-start gap-2.5 text-sm sm:text-base text-muted-foreground">
-              <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" />
-              <span>{feature}</span>
-            </li>
-          ))}
-        </ul>
-      </section>
+      <FadeIn delay={0.1}>
+        <section className="rounded-xl border border-border bg-card p-6 sm:p-8 space-y-5">
+          <h2 className="text-xl sm:text-2xl font-semibold text-foreground border-b border-border pb-3">
+            Fonctionnalités clés
+          </h2>
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            {project.features.map((feature, index) => (
+              <li key={index} className="flex items-start gap-2.5 text-sm sm:text-base text-muted-foreground">
+                <CheckCircle2 className="h-5 w-5 text-primary mt-0.5 shrink-0" />
+                <span>{feature}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </FadeIn>
     </main>
   );
 }

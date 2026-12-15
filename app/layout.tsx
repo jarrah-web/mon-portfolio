@@ -4,6 +4,7 @@ import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import type { ReactNode } from 'react';
 import { ThemeProvider } from '@/components/theme-provider';
+import { MotionProvider } from '@/components/MotionPrimitives';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -23,11 +24,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           enableSystem
           disableTransitionOnChange
         >
-          <Navbar />
-          <div className="pt-16 min-h-screen bg-background text-foreground">
-            {children}
-          </div>
-          <Footer />
+          <MotionProvider>
+            <Navbar />
+            <div className="pt-16 min-h-screen bg-background text-foreground">
+              {children}
+            </div>
+            <Footer />
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -1,20 +1,21 @@
 import ContactForm from "@/components/ContactForm";
 import { personalData } from "@/data/personal";
 import { Mail, Github, Linkedin, MapPin } from "lucide-react";
+import { FadeIn } from "@/components/MotionPrimitives";
 
 export default function ContactPage() {
   return (
     <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-      <div className="max-w-2xl mb-10 sm:mb-12">
+      <FadeIn className="max-w-2xl mb-10 sm:mb-12">
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-3">
           Contactez-moi
         </h1>
         <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
           Vous avez une opportunité, un projet ou une question ? N&apos;hésitez pas à m&apos;écrire directement via le formulaire ou mes réseaux.
         </p>
-      </div>
+      </FadeIn>
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <FadeIn delay={0.08} className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div className="lg:col-span-5 space-y-6">
           <div className="rounded-xl border border-border bg-card p-6 sm:p-8 space-y-6">
             <h2 className="text-xl font-semibold text-foreground">Mes Coordonnées</h2>
@@ -86,7 +87,7 @@ export default function ContactPage() {
           <h2 className="text-xl font-semibold text-foreground mb-6">Envoyez-moi un message</h2>
           <ContactForm />
         </div>
-      </div>
+      </FadeIn>
     </main>
   );
 }

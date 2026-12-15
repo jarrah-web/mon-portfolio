@@ -1,5 +1,8 @@
+"use client"
+
 import Link from "next/link"
 import Image from "next/image"
+import { motion } from "framer-motion"
 import { ArrowRight, Github, Globe } from "lucide-react"
 import { Project } from "@/data/projects"
 
@@ -9,13 +12,17 @@ interface ProjectCardProps {
 
 export default function ProjectCard({ project }: ProjectCardProps) {
   return (
-    <article className="group rounded-xl border border-border bg-card text-card-foreground shadow-sm transition-all duration-200 hover:shadow-md hover:border-primary/40 overflow-hidden flex flex-col h-full">
+    <motion.article
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.2, ease: "easeOut" }}
+      className="group rounded-xl border border-border bg-card text-card-foreground shadow-sm transition-shadow duration-200 hover:shadow-md hover:border-primary/40 overflow-hidden flex flex-col h-full"
+    >
       <div className="relative w-full aspect-video overflow-hidden bg-muted border-b border-border/60">
         <Image
           src={project.image}
           alt={project.name}
           fill
-          className="object-cover transition-transform duration-300 group-hover:scale-105"
+          className="object-cover transition-transform duration-300 group-hover:scale-[1.03]"
         />
       </div>
 
@@ -50,7 +57,7 @@ export default function ProjectCard({ project }: ProjectCardProps) {
             className="inline-flex items-center text-sm font-medium text-primary hover:underline"
           >
             Voir détails
-            <ArrowRight className="ml-1.5 h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            <ArrowRight className="ml-1.5 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
           </Link>
 
           <div className="flex gap-2">
@@ -79,6 +86,6 @@ export default function ProjectCard({ project }: ProjectCardProps) {
           </div>
         </div>
       </div>
-    </article>
+    </motion.article>
   )
 }
