@@ -6,11 +6,13 @@ import { Loader2, Send } from "lucide-react"
 export default function ContactForm() {
   const [isLoading, setIsLoading] = useState(false)
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
+  const [errorMessage, setErrorMessage] = useState("")
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
     setIsLoading(true)
     setStatus("idle")
+    setErrorMessage("")
 
     const formData = new FormData(event.currentTarget)
     const data = {
@@ -29,13 +31,19 @@ export default function ContactForm() {
       })
 
       if (!response.ok) {
-        throw new Error("Failed to send message")
+        const errorData = await response.json().catch(() => null)
+        throw new Error(errorData?.error || "Une erreur est survenue lors de l'envoi du message.")
       }
 
       setStatus("success")
       ;(event.target as HTMLFormElement).reset()
     } catch (error) {
       console.error(error)
+      setErrorMessage(
+        error instanceof Error
+          ? error.message
+          : "Une erreur est survenue lors de l'envoi du message. Veuillez réessayer."
+      )
       setStatus("error")
     } finally {
       setIsLoading(false)
@@ -111,7 +119,7 @@ export default function ContactForm() {
       
       {status === "error" && (
         <div className="p-3 bg-red-100 dark:bg-red-900 border border-red-200 dark:border-red-800 text-red-800 dark:text-red-100 rounded-md text-sm">
-          Une erreur est survenue lors de l&apos;envoi du message. Veuillez réessayer.
+          {errorMessage || "Une erreur est survenue lors de l'envoi du message. Veuillez réessayer."}
         </div>
       )}
     </form>

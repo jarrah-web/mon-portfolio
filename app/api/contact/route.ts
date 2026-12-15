@@ -3,7 +3,10 @@ import nodemailer from 'nodemailer';
 
 export async function POST(req: Request) {
     try {
-        const { name, email, message } = await req.json();
+        const body = await req.json();
+        const name = typeof body.name === 'string' ? body.name.trim() : '';
+        const email = typeof body.email === 'string' ? body.email.trim() : '';
+        const message = typeof body.message === 'string' ? body.message.trim() : '';
 
         if (!name || !email || !message) {
             return NextResponse.json(
@@ -12,37 +15,43 @@ export async function POST(req: Request) {
             );
         }
 
+        const smtpUser = process.env.SMTP_USER;
+        const smtpPass = process.env.SMTP_PASSWORD;
+
+        if (!smtpUser || !smtpPass) {
+            console.error('Variables SMTP_USER ou SMTP_PASSWORD manquantes.');
+            return NextResponse.json(
+                { error: "Le service d'envoi d'email n'est pas encore configuré sur le serveur (SMTP_USER / SMTP_PASSWORD)." },
+                { status: 500 }
+            );
+        }
+
         const transporter = nodemailer.createTransport({
-            service: 'gmail',
+            host: 'smtp.gmail.com',
+            port: 465,
+            secure: true,
             auth: {
-                user: process.env.SMTP_USER,
-                pass: process.env.SMTP_PASSWORD,
+                user: smtpUser,
+                pass: smtpPass.replace(/\s+/g, ''),
             },
         });
 
-        const mailOptions = {
-            from: process.env.SMTP_USER,
-            to: process.env.SMTP_USER, // Send to yourself
+        await transporter.sendMail({
+            from: `"Portfolio Mame Diarra Dieng" <${smtpUser}>`,
+            to: smtpUser,
             subject: `Nouveau message de ${name} via le Portfolio`,
-            text: `
-        Nom: ${name}
-        Email: ${email}
-        Message:
-        ${message}
-      `,
+            text: `Nom: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
             replyTo: email,
-        };
-
-        await transporter.sendMail(mailOptions);
+        });
 
         return NextResponse.json(
             { message: 'Message envoyé avec succès.' },
             { status: 200 }
         );
     } catch (error) {
-        console.error('Erreur lors de l\'envoi de l\'email:', error);
+        console.error("Erreur lors de l'envoi de l'email:", error);
         return NextResponse.json(
-            { error: 'Erreur lors de l\'envoi du message.' },
+            { error: "Impossible d'envoyer le message pour le moment. Vérifiez la configuration SMTP Gmail." },
             { status: 500 }
         );
     }
