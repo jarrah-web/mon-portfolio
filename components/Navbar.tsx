@@ -4,10 +4,10 @@ import * as React from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useTheme } from "next-themes"
-import { Menu, Moon, Sun, X, Sparkles } from "lucide-react"
+import { Menu, Moon, Sun, X } from "lucide-react"
 
 export default function Navbar() {
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
   const [isOpen, setIsOpen] = React.useState(false)
   const [mounted, setMounted] = React.useState(false)
   const [scrolled, setScrolled] = React.useState(false)
@@ -15,17 +15,15 @@ export default function Navbar() {
 
   React.useEffect(() => {
     setMounted(true)
-    
+
     const handleScroll = () => {
-      setScrolled(window.scrollY > 20)
+      setScrolled(window.scrollY > 12)
     }
-    
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
+
+    window.addEventListener("scroll", handleScroll)
+    return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
-  const toggleMenu = () => setIsOpen(!isOpen)
-  
   const navItems = [
     { href: "/", label: "Accueil" },
     { href: "/about", label: "À Propos" },
@@ -33,90 +31,108 @@ export default function Navbar() {
     { href: "/contact", label: "Contact" },
   ]
 
+  const toggleTheme = () => {
+    setTheme(resolvedTheme === "dark" ? "light" : "dark")
+  }
+
   return (
-    <nav className={`fixed w-full z-50 transition-all duration-300 ${
-      scrolled ? 'bg-background/95 backdrop-blur-md shadow-lg border-b border-border/50' : 'bg-background/80 backdrop-blur-sm border-b border-border/30'
-    }`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 sm:h-18">
-          {/* Logo */}
-          <div className="flex-shrink-0">
-            <Link href="/" className="group flex items-center gap-2 font-bold text-xl sm:text-2xl">
-              <Sparkles className="h-5 w-5 sm:h-6 sm:w-6 text-primary group-hover:rotate-12 transition-transform" />
-              <span className="gradient-text">Jarrah</span>
-            </Link>
-          </div>
-          
-          {/* Desktop Menu */}
-          <div className="hidden md:flex items-center space-x-1">
-            {navItems.map((item) => (
-              <Link 
-                key={item.href}
-                href={item.href} 
-                className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 hover:scale-105 ${
-                  pathname === item.href 
-                    ? 'text-primary bg-primary/10' 
-                    : 'text-foreground/80 hover:text-primary hover:bg-primary/5'
-                }`}
-              >
-                {item.label}
-                {pathname === item.href && (
-                  <span className="absolute bottom-0 left-1/2 -translate-x-1/2 w-1/2 h-0.5 bg-gradient-to-r from-primary to-secondary rounded-full" />
-                )}
-              </Link>
-            ))}
-            
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-colors duration-200 border-b ${
+        scrolled
+          ? "bg-background/95 backdrop-blur-md border-border shadow-sm"
+          : "bg-background/90 backdrop-blur-sm border-border/60"
+      }`}
+    >
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between h-16">
+          <Link href="/" className="flex items-center gap-2.5 font-semibold tracking-tight text-foreground">
+            <span className="inline-flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-primary-foreground text-xs font-bold">
+              MD
+            </span>
+            <span className="text-base sm:text-lg">Mame Diarra Dieng</span>
+          </Link>
+
+          <nav className="hidden md:flex items-center gap-1" aria-label="Navigation principale">
+            {navItems.map((item) => {
+              const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-primary/10 text-primary"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
+
             <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="ml-2 p-2.5 rounded-lg bg-muted/50 hover:bg-primary/10 hover:text-primary transition-all hover:scale-105"
-              aria-label="Toggle theme"
+              onClick={toggleTheme}
+              className="ml-3 p-2 rounded-lg border border-border bg-card text-foreground hover:bg-muted transition-colors"
+              aria-label="Changer de thème"
+              type="button"
             >
-              {mounted && (theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />)}
+              {mounted ? (
+                resolvedTheme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />
+              ) : (
+                <span className="block h-4 w-4" />
+              )}
             </button>
-          </div>
-          
-          {/* Mobile menu button */}
+          </nav>
+
           <div className="flex items-center gap-2 md:hidden">
             <button
-              onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-              className="p-2 rounded-lg bg-muted/50 hover:bg-primary/10 hover:text-primary transition-all"
-              aria-label="Toggle theme"
+              onClick={toggleTheme}
+              className="p-2 rounded-lg border border-border bg-card text-foreground hover:bg-muted transition-colors"
+              aria-label="Changer de thème"
+              type="button"
             >
-              {mounted && (theme === "dark" ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />)}
+              {mounted ? (
+                resolvedTheme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />
+              ) : (
+                <span className="block h-4 w-4" />
+              )}
             </button>
-            
+
             <button
-              onClick={toggleMenu}
-              className="inline-flex items-center justify-center p-2 rounded-lg text-foreground hover:bg-accent hover:text-accent-foreground transition-all"
+              onClick={() => setIsOpen((prev) => !prev)}
+              className="inline-flex items-center justify-center p-2 rounded-lg border border-border bg-card text-foreground hover:bg-muted transition-colors"
+              aria-label="Ouvrir le menu"
+              type="button"
             >
-              <span className="sr-only">Open main menu</span>
-              {isOpen ? <X className="block h-6 w-6" /> : <Menu className="block h-6 w-6" />}
+              {isOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
       </div>
 
-      {/* Mobile menu */}
       {isOpen && (
-        <div className="md:hidden glass-effect border-t border-border/50 animate-in slide-in-from-top duration-300">
-          <div className="px-2 pt-2 pb-3 space-y-1">
-            {navItems.map((item) => (
-              <Link 
-                key={item.href}
-                href={item.href} 
-                className={`block px-4 py-3 rounded-lg text-base font-medium transition-all ${
-                  pathname === item.href
-                    ? 'bg-primary/10 text-primary'
-                    : 'text-foreground/80 hover:bg-primary/5 hover:text-primary'
-                }`}
-                onClick={() => setIsOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
+        <div className="md:hidden border-t border-border bg-background">
+          <div className="px-4 py-3 space-y-1">
+            {navItems.map((item) => {
+              const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                    isActive
+                      ? "bg-primary/10 text-primary"
+                      : "text-muted-foreground hover:text-foreground hover:bg-muted"
+                  }`}
+                  onClick={() => setIsOpen(false)}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
           </div>
         </div>
       )}
-    </nav>
+    </header>
   )
 }

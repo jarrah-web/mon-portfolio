@@ -1,66 +1,80 @@
 import ContactForm from "@/components/ContactForm";
+import { personalData } from "@/data/personal";
 import { Mail, Github, Linkedin, MapPin } from "lucide-react";
 
 export default function ContactPage() {
   return (
-    <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <div className="text-center mb-12">
-        <h1 className="text-4xl font-bold mb-4">Contactez-moi</h1>
-        <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-          Vous avez un projet en tête ou vous souhaitez simplement discuter ? N&apos;hésitez pas à me contacter !
+    <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+      <div className="max-w-2xl mb-10 sm:mb-12">
+        <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-3">
+          Contactez-moi
+        </h1>
+        <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
+          Vous avez une opportunité, un projet ou une question ? N&apos;hésitez pas à m&apos;écrire directement via le formulaire ou mes réseaux.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
-        {/* Contact Info */}
-        <div className="space-y-8">
-          <div className="bg-card border rounded-xl p-8 shadow-sm">
-            <h2 className="text-2xl font-semibold mb-6">Mes Coordonnées</h2>
-            <div className="space-y-6">
-              <div className="flex items-start">
-                <div className="bg-primary/10 p-3 rounded-full mr-4">
-                  <Mail className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <div className="font-medium">Email</div>
-                  <a href="mailto:contact@example.com" className="text-muted-foreground hover:text-primary transition-colors">
-                    contact@example.com
-                  </a>
-                </div>
-              </div>
-              
-               <div className="flex items-start">
-                <div className="bg-primary/10 p-3 rounded-full mr-4">
-                  <MapPin className="h-6 w-6 text-primary" />
-                </div>
-                <div>
-                  <div className="font-medium">Localisation</div>
-                  <div className="text-muted-foreground">
-                    Dakar, Sénégal
-                  </div>
-                </div>
-              </div>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div className="lg:col-span-5 space-y-6">
+          <div className="rounded-xl border border-border bg-card p-6 sm:p-8 space-y-6">
+            <h2 className="text-xl font-semibold text-foreground">Mes Coordonnées</h2>
 
-               <div className="flex items-start">
-                <div className="bg-primary/10 p-3 rounded-full mr-4">
-                  <Github className="h-6 w-6 text-primary" />
+            <div className="space-y-5">
+              <div className="flex items-start gap-4">
+                <div className="p-2.5 rounded-lg bg-primary/10 text-primary shrink-0">
+                  <Mail className="h-5 w-5" />
                 </div>
-                <div>
-                  <div className="font-medium">GitHub</div>
-                  <a href="https://github.com/jarrah-web" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                    github.com/jarrah-web
+                <div className="min-w-0">
+                  <div className="text-sm font-medium text-foreground">Email</div>
+                  <a
+                    href={`mailto:${personalData.about.email}`}
+                    className="text-sm text-muted-foreground hover:text-primary transition-colors break-all"
+                  >
+                    {personalData.about.email}
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-start">
-                <div className="bg-primary/10 p-3 rounded-full mr-4">
-                  <Linkedin className="h-6 w-6 text-primary" />
+              <div className="flex items-start gap-4">
+                <div className="p-2.5 rounded-lg bg-primary/10 text-primary shrink-0">
+                  <MapPin className="h-5 w-5" />
                 </div>
                 <div>
-                  <div className="font-medium">LinkedIn</div>
-                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                    linkedin.com/in/jarrah
+                  <div className="text-sm font-medium text-foreground">Localisation</div>
+                  <div className="text-sm text-muted-foreground">{personalData.about.location}</div>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="p-2.5 rounded-lg bg-primary/10 text-primary shrink-0">
+                  <Github className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-medium text-foreground">GitHub</div>
+                  <a
+                    href={personalData.about.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-muted-foreground hover:text-primary transition-colors break-all"
+                  >
+                    {personalData.about.githubHandle}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="p-2.5 rounded-lg bg-primary/10 text-primary shrink-0">
+                  <Linkedin className="h-5 w-5" />
+                </div>
+                <div className="min-w-0">
+                  <div className="text-sm font-medium text-foreground">LinkedIn</div>
+                  <a
+                    href={personalData.about.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-sm text-muted-foreground hover:text-primary transition-colors break-all"
+                  >
+                    {personalData.about.linkedinHandle}
                   </a>
                 </div>
               </div>
@@ -68,9 +82,8 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* Contact Form */}
-        <div className="bg-card border rounded-xl p-8 shadow-sm">
-          <h2 className="text-2xl font-semibold mb-6">Envoyez-moi un message</h2>
+        <div className="lg:col-span-7 rounded-xl border border-border bg-card p-6 sm:p-8">
+          <h2 className="text-xl font-semibold text-foreground mb-6">Envoyez-moi un message</h2>
           <ContactForm />
         </div>
       </div>

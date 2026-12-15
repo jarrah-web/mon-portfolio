@@ -1,161 +1,138 @@
+import Image from "next/image";
+import Link from "next/link";
 import { personalData } from "@/data/personal";
-import { BadgeCheck, Briefcase, GraduationCap, Code } from "lucide-react";
+import { Award, Briefcase, CheckCircle2, Code2, Download, ExternalLink, GraduationCap, MapPin } from "lucide-react";
 
 export default function About() {
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 lg:py-16">
+    <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
       {/* Bio Section */}
-      <section className="mb-12 sm:mb-16 lg:mb-20">
-      <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black mb-6">
-        <span className="gradient-text">{personalData.about.title}</span>
-      </h1>
-        <div className="flex flex-col md:flex-row gap-12 items-start">
-           {/* Placeholder for profile image if available, else simple block */}
-          <div className="w-full md:w-1/3 aspect-square bg-muted rounded-2xl flex items-center justify-center overflow-hidden relative">
-             <div className="text-6xl">👩‍💻</div>
-             {/* If user uploads an image, they can replace this div with:
-             <Image src="/images/profile.jpg" alt={personalData.about.name} fill className="object-cover" /> 
-             */}
+      <section className="grid grid-cols-1 md:grid-cols-12 gap-8 lg:gap-12 items-start">
+        <div className="md:col-span-4 space-y-4">
+          <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-border bg-muted shadow-sm">
+            <Image
+              src="/images/profile.jpeg"
+              alt={personalData.about.name}
+              fill
+              className="object-cover"
+              priority
+            />
           </div>
-          
-          <div className="flex-1 space-y-6">
-            <h2 className="text-2xl sm:text-3xl font-bold">{personalData.about.name}</h2>
-            <h3 className="text-lg sm:text-xl text-secondary font-semibold">{personalData.about.role}</h3>
-            <p className="text-base sm:text-lg leading-relaxed text-muted-foreground">{personalData.about.description}</p>
-            <p className="font-semibold text-primary">{personalData.about.subtext}</p>
-            
-            <div className="grid grid-cols-2 gap-4 mt-8">
-              <div className="glass-effect p-4 sm:p-6 rounded-2xl transition-all hover:scale-105">
-                <div className="text-2xl sm:text-3xl font-bold gradient-text mb-1">{personalData.experiences.length}+</div>
-                <div className="text-sm text-muted-foreground">Projets significatifs</div>
-              </div>
-               <div className="glass-effect p-4 sm:p-6 rounded-2xl transition-all hover:scale-105">
-                <div className="text-2xl sm:text-3xl font-bold gradient-text mb-1">{personalData.education.length}</div>
-                <div className="text-sm text-muted-foreground">Diplômes & Certifs</div>
-              </div>
+
+          <div className="rounded-xl border border-border bg-card p-5 space-y-3">
+            <div className="flex items-center gap-2 text-sm text-muted-foreground">
+              <MapPin className="h-4 w-4 text-primary shrink-0" />
+              <span>{personalData.about.location}</span>
             </div>
+            <div className="text-sm font-medium text-foreground">
+              {personalData.about.subtext}
+            </div>
+            <a
+              href="/cv.pdf"
+              download="CV_Mame_Diarra_Dieng.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full inline-flex items-center justify-center px-4 py-2.5 text-sm font-semibold rounded-lg bg-primary text-primary-foreground hover:opacity-90 transition-opacity"
+            >
+              <Download className="mr-2 h-4 w-4" />
+              Télécharger mon CV
+            </a>
+          </div>
+        </div>
+
+        <div className="md:col-span-8 space-y-6">
+          <div>
+            <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-foreground mb-2">
+              {personalData.about.title}
+            </h1>
+            <p className="text-lg font-medium text-primary">
+              {personalData.about.role}
+            </p>
+          </div>
+
+          <div className="space-y-4 text-base text-muted-foreground leading-relaxed">
+            {personalData.about.bioParagraphs.map((paragraph, index) => (
+              <p key={index}>{paragraph}</p>
+            ))}
+          </div>
+
+          <div className="rounded-xl border border-border bg-card p-6 space-y-4">
+            <h2 className="text-lg font-semibold text-foreground">Compétences clés</h2>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              {personalData.about.keyCompetencies.map((item) => (
+                <li key={item} className="flex items-start gap-2.5 text-sm text-muted-foreground">
+                  <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section className="mb-20">
-        <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 flex items-center gap-2">
-          <Code className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
-          <span className="gradient-text">Compétences Techniques</span>
-        </h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Frontend */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold border-b pb-2">Frontend</h3>
-            <div className="space-y-3">
-              {personalData.skills.frontend.map((skill) => (
-                <div key={skill.name}>
-                  <div className="flex justify-between mb-1">
-                    <span className="font-medium flex items-center gap-2">
-                       <span>{skill.icon}</span> {skill.name}
-                    </span>
-                    <span className="text-muted-foreground">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <div className="h-full bg-primary" style={{ width: `${skill.level}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+      {/* Technical Stack */}
+      <section className="space-y-6">
+        <div className="flex items-center gap-2.5 border-b border-border pb-3">
+          <Code2 className="h-6 w-6 text-primary" />
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">Compétences Techniques</h2>
+        </div>
 
-          {/* Backend */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold border-b pb-2">Backend</h3>
-            <div className="space-y-3">
-              {personalData.skills.backend.map((skill) => (
-                <div key={skill.name}>
-                  <div className="flex justify-between mb-1">
-                    <span className="font-medium flex items-center gap-2">
-                       <span>{skill.icon}</span> {skill.name}
-                    </span>
-                    <span className="text-muted-foreground">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <div className="h-full bg-primary" style={{ width: `${skill.level}%` }} />
-                  </div>
-                </div>
-              ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          {personalData.skillCategories.map((group) => (
+            <div key={group.category} className="rounded-xl border border-border bg-card p-6 space-y-4">
+              <h3 className="text-base font-semibold text-foreground">{group.category}</h3>
+              <div className="flex flex-wrap gap-2">
+                {group.items.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-3 py-1 rounded-md text-xs sm:text-sm font-medium bg-secondary text-secondary-foreground border border-border/60"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
             </div>
-          </div>
-
-           {/* Database */}
-           <div className="space-y-4">
-            <h3 className="text-xl font-semibold border-b pb-2">Base de données</h3>
-            <div className="space-y-3">
-              {personalData.skills.database.map((skill) => (
-                <div key={skill.name}>
-                  <div className="flex justify-between mb-1">
-                    <span className="font-medium flex items-center gap-2">
-                       <span>{skill.icon}</span> {skill.name}
-                    </span>
-                    <span className="text-muted-foreground">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <div className="h-full bg-primary" style={{ width: `${skill.level}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          
-           {/* Tools */}
-           <div className="space-y-4">
-            <h3 className="text-xl font-semibold border-b pb-2">Outils</h3>
-            <div className="space-y-3">
-              {personalData.skills.tools.map((skill) => (
-                <div key={skill.name}>
-                  <div className="flex justify-between mb-1">
-                    <span className="font-medium flex items-center gap-2">
-                       <span>{skill.icon}</span> {skill.name}
-                    </span>
-                    <span className="text-muted-foreground">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <div className="h-full bg-primary" style={{ width: `${skill.level}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+          ))}
         </div>
       </section>
 
       {/* Experience Section */}
-      <section className="mb-20">
-        <h2 className="text-3xl font-bold mb-8 flex items-center gap-2">
-          <Briefcase className="h-8 w-8 text-primary" />
-          Expérience
-        </h2>
-        <div className="space-y-8">
+      <section className="space-y-6">
+        <div className="flex items-center gap-2.5 border-b border-border pb-3">
+          <Briefcase className="h-6 w-6 text-primary" />
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">Expériences & Projets</h2>
+        </div>
+
+        <div className="space-y-5">
           {personalData.experiences.map((exp) => (
-            <div key={exp.id} className="bg-card border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex flex-col md:flex-row md:items-center justify-between mb-4">
+            <div key={exp.id} className="rounded-xl border border-border bg-card p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                  <h3 className="text-xl font-bold">{exp.title}</h3>
-                  <div className="text-lg text-primary">{exp.company}</div>
+                  <h3 className="text-lg font-semibold text-foreground">{exp.title}</h3>
+                  <div className="text-sm font-medium text-primary">
+                    {exp.company} · {exp.type}
+                  </div>
                 </div>
-                <div className="text-muted-foreground mt-2 md:mt-0 flex flex-col md:items-end">
-                   <span>{exp.period}</span>
-                   <span className="text-sm">{exp.location}</span>
+                <div className="text-sm text-muted-foreground sm:text-right">
+                  <div>{exp.period}</div>
+                  <div>{exp.location}</div>
                 </div>
               </div>
-              <p className="text-muted-foreground mb-4">{exp.description}</p>
-              <ul className="list-disc list-inside space-y-1 mb-4">
+
+              <p className="text-sm sm:text-base text-muted-foreground">{exp.description}</p>
+
+              <ul className="space-y-1.5 text-sm text-muted-foreground list-disc list-inside">
                 {exp.achievements.map((achievement, i) => (
                   <li key={i}>{achievement}</li>
                 ))}
               </ul>
-              <div className="flex flex-wrap gap-2">
+
+              <div className="flex flex-wrap gap-2 pt-1">
                 {exp.technologies.map((tech) => (
-                  <span key={tech} className="bg-secondary text-secondary-foreground px-2 py-1 rounded text-xs font-medium">
+                  <span
+                    key={tech}
+                    className="px-2.5 py-0.5 rounded-md text-xs font-medium bg-secondary text-secondary-foreground border border-border/60"
+                  >
                     {tech}
                   </span>
                 ))}
@@ -166,43 +143,110 @@ export default function About() {
       </section>
 
       {/* Education Section */}
-      <section>
-        <h2 className="text-3xl font-bold mb-8 flex items-center gap-2">
-          <GraduationCap className="h-8 w-8 text-primary" />
-          Formation
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <section className="space-y-6">
+        <div className="flex items-center gap-2.5 border-b border-border pb-3">
+          <GraduationCap className="h-6 w-6 text-primary" />
+          <h2 className="text-2xl sm:text-3xl font-bold text-foreground">Formation</h2>
+        </div>
+
+        <div className="space-y-5">
           {personalData.education.map((edu) => (
-            <div key={edu.id} className="bg-card border rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-              <div className="flex justify-between items-start mb-4">
+            <div key={edu.id} className="rounded-xl border border-border bg-card p-6 space-y-4">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
-                   <h3 className="text-xl font-bold">{edu.degree}</h3>
-                   <div className="text-primary font-medium">{edu.school}</div>
+                  <h3 className="text-lg font-semibold text-foreground">{edu.degree}</h3>
+                  <div className="text-sm font-medium text-primary">{edu.school}</div>
                 </div>
-                <div className="bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap">
-                  {edu.status}
+                <div className="text-sm text-muted-foreground sm:text-right">
+                  <span className="inline-block px-2.5 py-0.5 rounded-md bg-primary/10 text-primary font-medium mr-2">
+                    {edu.status}
+                  </span>
+                  <span>{edu.period}</span>
                 </div>
               </div>
-              
-              <div className="flex justify-between text-sm text-muted-foreground mb-4">
-                <span>{edu.period}</span>
-                <span>{edu.location}</span>
-              </div>
-              
-              <p className="mb-4 text-sm">{edu.description}</p>
-              
-              <div className="space-y-2">
+
+              <p className="text-sm sm:text-base text-muted-foreground">{edu.description}</p>
+
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm text-muted-foreground">
                 {edu.highlights.map((highlight, i) => (
-                  <div key={i} className="flex items-start gap-2 text-sm">
-                    <BadgeCheck className="h-4 w-4 text-green-500 mt-0.5 shrink-0" />
+                  <li key={i} className="flex items-start gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-primary mt-0.5 shrink-0" />
                     <span>{highlight}</span>
-                  </div>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
       </section>
-    </div>
+
+      {/* Certifications Section */}
+      <section className="space-y-6">
+        <div className="flex items-center justify-between border-b border-border pb-3">
+          <div className="flex items-center gap-2.5">
+            <Award className="h-6 w-6 text-primary" />
+            <h2 className="text-2xl sm:text-3xl font-bold text-foreground">Certifications</h2>
+          </div>
+          <span className="text-xs sm:text-sm text-muted-foreground">
+            Institut des Algorithmes du Sénégal (IAS)
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {personalData.certifications.map((cert) => (
+            <div
+              key={cert.id}
+              className="rounded-xl border border-border bg-card p-4 sm:p-5 flex items-start justify-between gap-4"
+            >
+              <div className="space-y-1">
+                <h3 className="text-sm sm:text-base font-semibold text-foreground">{cert.title}</h3>
+                <p className="text-xs sm:text-sm text-muted-foreground">{cert.issuer}</p>
+                {cert.credentialId && (
+                  <p className="text-xs text-muted-foreground/80 font-mono">N° {cert.credentialId}</p>
+                )}
+                {cert.file && (
+                  <a
+                    href={cert.file}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline pt-1"
+                  >
+                    Voir l&apos;attestation (PDF)
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+              </div>
+              <span className="shrink-0 text-xs font-medium px-2.5 py-1 rounded-md bg-secondary text-secondary-foreground border border-border/60">
+                {cert.date}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA Footer */}
+      <section className="rounded-xl border border-border bg-card p-6 sm:p-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div>
+          <h2 className="text-xl font-semibold text-foreground">Intéressé(e) par mon profil ?</h2>
+          <p className="text-sm text-muted-foreground mt-1">
+            Découvrez mes réalisations ou contactez-moi directement pour échanger sur une opportunité.
+          </p>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/projects"
+            className="px-4 py-2.5 rounded-lg border border-border bg-background text-sm font-medium text-foreground hover:bg-muted transition-colors"
+          >
+            Voir mes projets
+          </Link>
+          <Link
+            href="/contact"
+            className="px-4 py-2.5 rounded-lg bg-primary text-primary-foreground text-sm font-semibold hover:opacity-90 transition-opacity"
+          >
+            Me contacter
+          </Link>
+        </div>
+      </section>
+    </main>
   );
 }

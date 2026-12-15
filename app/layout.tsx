@@ -8,8 +8,9 @@ import { ThemeProvider } from '@/components/theme-provider';
 const inter = Inter({ subsets: ['latin'] });
 
 export const metadata = {
-  title: 'Mon Portfolio - Développeuse Full Stack',
-  description: 'Portfolio de développeuse Full Stack spécialisée en Node.js et Laravel',
+  title: 'Mame Diarra Dieng — Développeuse Full-Stack & Systèmes d’Information',
+  description:
+    "Portfolio de Mame Diarra Dieng, développeuse Full-Stack diplômée en Conception des Systèmes d'Information (EPF Africa) : Laravel, React, Next.js, Go, Flutter, automatisation n8n et support IT.",
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
@@ -32,4 +33,3 @@ export default function RootLayout({ children }: { children: ReactNode }) {
     </html>
   );
 }
-

@@ -25,130 +25,83 @@
 
 @layer base {
   :root {
-    /* Mode clair - couleurs vives */
-    --background: 0 0% 98%;
-    --foreground: 240 10% 10%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 10%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 10%;
+    --background: hsl(210 20% 98%);
+    --foreground: hsl(222 47% 11%);
+    --card: hsl(0 0% 100%);
+    --card-foreground: hsl(222 47% 11%);
+    --popover: hsl(0 0% 100%);
+    --popover-foreground: hsl(222 47% 11%);
 
-    /* Primary: Bleu éclatant */
-    --primary: 217 91% 60%;
-    --primary-foreground: 0 0% 100%;
+    --primary: hsl(217 85% 48%);
+    --primary-foreground: hsl(0 0% 100%);
 
-    /* Secondary: Violet/Purple */
-    --secondary: 270 70% 65%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: hsl(215 25% 93%);
+    --secondary-foreground: hsl(222 47% 15%);
 
-    /* Muted: Gris léger */
-    --muted: 210 20% 94%;
-    --muted-foreground: 215 16% 47%;
+    --muted: hsl(214 20% 94%);
+    --muted-foreground: hsl(215 16% 42%);
 
-    /* Accent: Cyan */
-    --accent: 180 80% 55%;
-    --accent-foreground: 0 0% 100%;
+    --accent: hsl(214 32% 91%);
+    --accent-foreground: hsl(222 47% 11%);
 
-    --destructive: 0 85% 60%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 214 32% 88%;
-    --input: 214 32% 88%;
-    --ring: 217 91% 60%;
+    --destructive: hsl(0 78% 54%);
+    --destructive-foreground: hsl(0 0% 100%);
+    --border: hsl(214 24% 87%);
+    --input: hsl(214 24% 87%);
+    --ring: hsl(217 85% 48%);
     --radius: 0.75rem;
   }
 
   .dark {
-    /* Mode sombre - PLUS CLAIR ET COLORÉ */
-    --background: 224 20% 12%;
-    --foreground: 210 40% 98%;
-    --card: 224 25% 16%;
-    --card-foreground: 210 40% 98%;
-    --popover: 224 25% 16%;
-    --popover-foreground: 210 40% 98%;
+    --background: hsl(222 28% 9%);
+    --foreground: hsl(210 30% 96%);
+    --card: hsl(222 24% 13%);
+    --card-foreground: hsl(210 30% 96%);
+    --popover: hsl(222 24% 13%);
+    --popover-foreground: hsl(210 30% 96%);
 
-    /* Primary: Bleu lumineux */
-    --primary: 217 91% 65%;
-    --primary-foreground: 0 0% 100%;
+    --primary: hsl(217 91% 62%);
+    --primary-foreground: hsl(222 47% 11%);
 
-    /* Secondary: Violet/Purple lumineux */
-    --secondary: 270 70% 70%;
-    --secondary-foreground: 0 0% 100%;
+    --secondary: hsl(220 20% 19%);
+    --secondary-foreground: hsl(210 30% 94%);
 
-    /* Muted */
-    --muted: 217 25% 22%;
-    --muted-foreground: 215 20% 70%;
+    --muted: hsl(220 20% 18%);
+    --muted-foreground: hsl(215 18% 68%);
 
-    /* Accent: Cyan lumineux */
-    --accent: 180 80% 60%;
-    --accent-foreground: 0 0% 100%;
+    --accent: hsl(220 22% 22%);
+    --accent-foreground: hsl(210 30% 96%);
 
-    --destructive: 0 63% 50%;
-    --destructive-foreground: 0 0% 100%;
-    --border: 217 25% 25%;
-    --input: 217 25% 22%;
-    --ring: 217 91% 65%;
+    --destructive: hsl(0 68% 52%);
+    --destructive-foreground: hsl(0 0% 100%);
+    --border: hsl(220 18% 22%);
+    --input: hsl(220 18% 22%);
+    --ring: hsl(217 91% 62%);
   }
-}
 
-@layer base {
   * {
     @apply border-border;
   }
 
   body {
-    @apply bg-background text-foreground transition-colors duration-300;
+    @apply bg-background text-foreground antialiased transition-colors duration-200;
   }
 
-  /* Amélioration des scrollbars */
   ::-webkit-scrollbar {
-    width: 10px;
-    height: 10px;
+    width: 8px;
+    height: 8px;
   }
 
   ::-webkit-scrollbar-track {
-    background: hsl(var(--muted));
+    background: var(--muted);
   }
 
   ::-webkit-scrollbar-thumb {
-    background: hsl(var(--primary) / 0.5);
-    border-radius: 5px;
+    background: var(--border);
+    border-radius: 4px;
   }
 
   ::-webkit-scrollbar-thumb:hover {
-    background: hsl(var(--primary));
-  }
-}
-
-/* Animations et effets */
-@layer utilities {
-  .glass-effect {
-    background: hsl(var(--card) / 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border: 1px solid hsl(var(--border) / 0.5);
-  }
-
-  .gradient-text {
-    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--secondary)));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .animate-gradient {
-    background-size: 200% 200%;
-    animation: gradient 6s ease infinite;
-  }
-
-  @keyframes gradient {
-
-    0%,
-    100% {
-      background-position: 0% 50%;
-    }
-
-    50% {
-      background-position: 100% 50%;
-    }
+    background: var(--muted-foreground);
   }
 }
