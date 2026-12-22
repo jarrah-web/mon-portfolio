@@ -2,35 +2,68 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useTheme } from "next-themes"
 import { AnimatePresence, motion } from "framer-motion"
 import { Menu, Moon, Sun, X } from "lucide-react"
+
+const NAV_ITEMS = [
+  { href: "#accueil", id: "accueil", label: "Accueil" },
+  { href: "#about", id: "about", label: "À Propos" },
+  { href: "#projects", id: "projects", label: "Projets" },
+  { href: "#contact", id: "contact", label: "Contact" },
+]
 
 export default function Navbar() {
   const { resolvedTheme, setTheme } = useTheme()
   const [isOpen, setIsOpen] = React.useState(false)
   const [mounted, setMounted] = React.useState(false)
   const [scrolled, setScrolled] = React.useState(false)
+  const [activeAnchor, setActiveAnchor] = React.useState("#accueil")
   const pathname = usePathname()
+  const router = useRouter()
+  const isHome = pathname === "/"
 
   React.useEffect(() => {
     setMounted(true)
 
     const handleScroll = () => {
       setScrolled(window.scrollY > 12)
+
+      if (isHome) {
+        const anchors = ["accueil", "about", "projects", "contact"]
+        for (let i = anchors.length - 1; i >= 0; i--) {
+          const el = document.getElementById(anchors[i])
+          if (el && window.scrollY >= el.offsetTop - 120) {
+            setActiveAnchor(`#${anchors[i]}`)
+            break
+          }
+        }
+      }
     }
 
-    window.addEventListener("scroll", handleScroll)
+    handleScroll()
+    window.addEventListener("scroll", handleScroll, { passive: true })
     return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
+  }, [isHome])
 
-  const navItems = [
-    { href: "/", label: "Accueil" },
-    { href: "/about", label: "À Propos" },
-    { href: "/projects", label: "Projets" },
-    { href: "/contact", label: "Contact" },
-  ]
+  function handleNavClick(e: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    e.preventDefault()
+    setIsOpen(false)
+    if (isHome) {
+      const id = href.replace("#", "")
+      const el = document.getElementById(id)
+      if (el) el.scrollIntoView({ behavior: "smooth" })
+    } else {
+      router.push(`/${href}`)
+    }
+  }
+
+  function isItemActive(item: { href: string; id: string }) {
+    if (isHome) return activeAnchor === item.href
+    if (item.id === "accueil") return pathname === "/"
+    return pathname.startsWith(`/${item.id}`)
+  }
 
   const toggleTheme = () => {
     setTheme(resolvedTheme === "dark" ? "light" : "dark")
@@ -54,13 +87,14 @@ export default function Navbar() {
           </Link>
 
           <nav className="hidden md:flex items-center gap-1" aria-label="Navigation principale">
-            {navItems.map((item) => {
-              const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
+            {NAV_ITEMS.map((item) => {
+              const isActive = isItemActive(item)
               return (
-                <Link
+                <a
                   key={item.href}
-                  href={item.href}
-                  className={`relative px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                  href={`/${item.href}`}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={`relative px-3.5 py-2 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                     isActive
                       ? "text-primary"
                       : "text-muted-foreground hover:text-foreground"
@@ -74,7 +108,7 @@ export default function Navbar() {
                     />
                   )}
                   {item.label}
-                </Link>
+                </a>
               )
             })}
 
@@ -131,21 +165,21 @@ export default function Navbar() {
             className="md:hidden border-t border-border bg-background overflow-hidden"
           >
             <div className="px-4 py-3 space-y-1">
-              {navItems.map((item) => {
-                const isActive = pathname === item.href || (item.href !== "/" && pathname.startsWith(item.href))
+              {NAV_ITEMS.map((item) => {
+                const isActive = isItemActive(item)
                 return (
-                  <Link
+                  <a
                     key={item.href}
-                    href={item.href}
-                    className={`block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors ${
+                    href={`/${item.href}`}
+                    onClick={(e) => handleNavClick(e, item.href)}
+                    className={`block px-3.5 py-2.5 rounded-lg text-sm font-medium transition-colors cursor-pointer ${
                       isActive
                         ? "bg-primary/10 text-primary"
                         : "text-muted-foreground hover:text-foreground hover:bg-muted"
                     }`}
-                    onClick={() => setIsOpen(false)}
                   >
                     {item.label}
-                  </Link>
+                  </a>
                 )
               })}
             </div>
