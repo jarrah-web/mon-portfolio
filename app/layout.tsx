@@ -38,9 +38,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <div className="pt-16 min-h-screen bg-background text-foreground">
             {children}
           </div>
-          <div className="pb-16 md:pb-0">
-            <Footer />
-          </div>
+          <Footer />
         </ThemeProvider>
       </body>
     </html>
