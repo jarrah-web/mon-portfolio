@@ -1,8 +1,9 @@
 "use client"
 
 import Link from "next/link"
+import Image from "next/image"
 import { motion } from "framer-motion"
-import { ArrowRight, Download, Mail, Sparkles } from "lucide-react"
+import { ArrowRight, Download, Mail } from "lucide-react"
 
 export default function Hero() {
   return (
@@ -21,10 +22,29 @@ export default function Hero() {
           transition={{ duration: 0.6, ease: "easeOut" }}
           className="space-y-6 sm:space-y-8"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 backdrop-blur-sm">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium text-primary">Portfolio 2026</span>
-          </div>
+
+          {/* Photo de profil */}
+          <motion.div
+            initial={{ opacity: 0, scale: 0.5 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+            className="flex justify-center"
+          >
+            <div className="relative w-36 h-36 sm:w-44 sm:h-44 md:w-52 md:h-52">
+              {/* Anneau animé autour de la photo */}
+              <div className="absolute inset-0 rounded-full bg-gradient-to-tr from-primary via-secondary to-accent animate-spin" style={{ animationDuration: '6s' }} />
+              <div className="absolute inset-[3px] rounded-full bg-background" />
+              <div className="absolute inset-[5px] rounded-full overflow-hidden">
+                <Image
+                  src="/images/profile.jpeg"
+                  alt="Photo de profil"
+                  fill
+                  className="object-cover"
+                  priority
+                />
+              </div>
+            </div>
+          </motion.div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl font-black tracking-tight px-4">
             <span className="block mb-2">Développeuse</span>
