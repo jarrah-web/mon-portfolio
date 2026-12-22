@@ -23,8 +23,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div className="font-medium">Email</div>
-                  <a href="mailto:contact@example.com" className="text-muted-foreground hover:text-primary transition-colors">
-                    contact@example.com
+                  <a href="mailto:diengmamediarra372@gmail.com" className="text-muted-foreground hover:text-primary transition-colors">
+                    diengmamediarra372@gmail.com
                   </a>
                 </div>
               </div>
@@ -59,8 +59,8 @@ export default function ContactPage() {
                 </div>
                 <div>
                   <div className="font-medium">LinkedIn</div>
-                  <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
-                    linkedin.com/in/jarrah
+                  <a href="https://www.linkedin.com/in/mamediarra-dieng-19b092306/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors">
+                    linkedin.com/in/mamediarra-dieng
                   </a>
                 </div>
               </div>

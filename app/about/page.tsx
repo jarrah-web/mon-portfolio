@@ -1,5 +1,6 @@
 import { personalData } from "@/data/personal";
-import { BadgeCheck, Briefcase, GraduationCap, Code } from "lucide-react";
+import { BadgeCheck, Briefcase, GraduationCap } from "lucide-react";
+import SkillsSection from "@/components/SkillsSection";
 
 export default function About() {
   return (
@@ -38,95 +39,13 @@ export default function About() {
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section className="mb-20">
-        <h2 className="text-2xl sm:text-3xl font-bold mb-6 sm:mb-8 flex items-center gap-2">
-          <Code className="h-6 w-6 sm:h-8 sm:w-8 text-primary" />
-          <span className="gradient-text">Compétences Techniques</span>
-        </h2>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Frontend */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold border-b pb-2">Frontend</h3>
-            <div className="space-y-3">
-              {personalData.skills.frontend.map((skill) => (
-                <div key={skill.name}>
-                  <div className="flex justify-between mb-1">
-                    <span className="font-medium flex items-center gap-2">
-                       <span>{skill.icon}</span> {skill.name}
-                    </span>
-                    <span className="text-muted-foreground">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <div className="h-full bg-primary" style={{ width: `${skill.level}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Backend */}
-          <div className="space-y-4">
-            <h3 className="text-xl font-semibold border-b pb-2">Backend</h3>
-            <div className="space-y-3">
-              {personalData.skills.backend.map((skill) => (
-                <div key={skill.name}>
-                  <div className="flex justify-between mb-1">
-                    <span className="font-medium flex items-center gap-2">
-                       <span>{skill.icon}</span> {skill.name}
-                    </span>
-                    <span className="text-muted-foreground">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <div className="h-full bg-primary" style={{ width: `${skill.level}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-           {/* Database */}
-           <div className="space-y-4">
-            <h3 className="text-xl font-semibold border-b pb-2">Base de données</h3>
-            <div className="space-y-3">
-              {personalData.skills.database.map((skill) => (
-                <div key={skill.name}>
-                  <div className="flex justify-between mb-1">
-                    <span className="font-medium flex items-center gap-2">
-                       <span>{skill.icon}</span> {skill.name}
-                    </span>
-                    <span className="text-muted-foreground">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <div className="h-full bg-primary" style={{ width: `${skill.level}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-          
-           {/* Tools */}
-           <div className="space-y-4">
-            <h3 className="text-xl font-semibold border-b pb-2">Outils</h3>
-            <div className="space-y-3">
-              {personalData.skills.tools.map((skill) => (
-                <div key={skill.name}>
-                  <div className="flex justify-between mb-1">
-                    <span className="font-medium flex items-center gap-2">
-                       <span>{skill.icon}</span> {skill.name}
-                    </span>
-                    <span className="text-muted-foreground">{skill.level}%</span>
-                  </div>
-                  <div className="h-2 bg-secondary rounded-full overflow-hidden">
-                    <div className="h-full bg-primary" style={{ width: `${skill.level}%` }} />
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
+      {/* Skills Section — Tech Stack Overview (Premium) */}
+      <SkillsSection
+        frontend={personalData.skills.frontend}
+        backend={personalData.skills.backend}
+        database={personalData.skills.database}
+        tools={personalData.skills.tools}
+      />
 
       {/* Experience Section */}
       <section className="mb-20">
